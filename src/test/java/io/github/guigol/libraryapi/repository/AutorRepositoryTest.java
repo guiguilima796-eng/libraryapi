@@ -1,6 +1,7 @@
 package io.github.guigol.libraryapi.repository;
 
 import io.github.guigol.libraryapi.model.Autor;
+import io.github.guigol.libraryapi.model.Livro;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -14,6 +15,9 @@ public class AutorRepositoryTest {
 
     @Autowired
     AutorRepository autorRepository;
+
+    @Autowired
+    LivroRepository livroRepository;
 
     @Test
     public void salvar(){
@@ -92,5 +96,28 @@ public class AutorRepositoryTest {
         }
 
         System.out.println("Autor não encontrado para deleção.");
+    }
+
+    @Test
+    void salvarAutorComLivro() {
+        // Implement your test logic here
+        Autor autor = new Autor();
+        autor.setNome("Guilherme Pereira Lima");
+        autor.setNacionalidade("Brasileiro");
+        autor.setData_nascimento(java.time.LocalDate.of(2007, 1, 1));
+
+        Livro livro = new Livro();
+        livro.setTitulo("New Book");
+        livro.setIsbn("1234567890");
+        livro.setData_publicacao(java.time.LocalDate.now());
+        livro.setGenero(io.github.guigol.libraryapi.Genero.BIOGRAFIA);
+        livro.setPreco(java.math.BigDecimal.valueOf(29.99));
+        livro.setAutor(autor);
+
+        autorRepository.save(autor);
+        livroRepository.save(livro);
+
+
+        System.out.println("Autor salvo: " + autor.getId() + " - " + autor.getNome());
     }
 }
