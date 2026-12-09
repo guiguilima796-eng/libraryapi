@@ -22,9 +22,9 @@ public class AutorRepositoryTest {
     @Test
     public void salvar(){
         Autor autor = new Autor();
-        autor.setNome("Guilherme Pereira Lima");
+        autor.setNome("Raimundo silva");
         autor.setNacionalidade("Brasileiro");
-        autor.setData_nascimento(LocalDate.of(2007, 9, 11));
+        autor.setData_nascimento(LocalDate.of(1980, 9, 11));
 
         var autorSalvo = autorRepository.save(autor);
 
@@ -109,7 +109,7 @@ public class AutorRepositoryTest {
         Livro livro = new Livro();
         livro.setTitulo("New Book");
         livro.setIsbn("1234567890");
-        livro.setData_publicacao(java.time.LocalDate.now());
+        livro.setDataPublicacao(java.time.LocalDate.now());
         livro.setGenero(io.github.guigol.libraryapi.Genero.BIOGRAFIA);
         livro.setPreco(java.math.BigDecimal.valueOf(29.99));
         livro.setAutor(autor);

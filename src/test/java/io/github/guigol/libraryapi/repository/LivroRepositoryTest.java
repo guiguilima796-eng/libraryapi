@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -23,13 +24,13 @@ class LivroRepositoryTest {
     void testSaveLivro() {
         // Implement your test logic here
         Livro livro = new Livro();
-        livro.setTitulo("Livro Teste");
-        livro.setIsbn("1234567833");
-        livro.setData_publicacao(java.time.LocalDate.now());
-        livro.setGenero(Genero.BIOGRAFIA);
-        livro.setPreco(BigDecimal.valueOf(50.00));
+        livro.setTitulo("Raponzel");
+        livro.setIsbn("2137775689");
+        livro.setDataPublicacao(java.time.LocalDate.now());
+        livro.setGenero(Genero.ROMANCE);
+        livro.setPreco(BigDecimal.valueOf(60.00));
 
-        Optional<Autor> autor = autorRepository.findById(UUID.fromString("430f56d4-40cf-4263-8c75-8888ee0315ac"));
+        Optional<Autor> autor = autorRepository.findById(UUID.fromString("7a56c9d6-d957-483e-889a-812ef540548c"));
 
         livro.setAutor(autor.orElse(null));
 
@@ -42,9 +43,9 @@ class LivroRepositoryTest {
     void testSaveLivroCascade() {
         // Implement your test logic here
         Livro livro = new Livro();
-        livro.setTitulo("Test Book");
-        livro.setIsbn("1234567890");
-        livro.setData_publicacao(java.time.LocalDate.now());
+        livro.setTitulo("Raponzel");
+        livro.setIsbn("1234567899");
+        livro.setDataPublicacao(java.time.LocalDate.now());
         livro.setGenero(Genero.BIOGRAFIA);
         livro.setPreco(BigDecimal.valueOf(29.99));
 
@@ -93,4 +94,85 @@ class LivroRepositoryTest {
 
         System.out.println("Livro deletado: " + livroId);
     }
+
+    @Test
+    void findLivroByTitulo() {
+        // Implement your test logic here
+        List<Livro> livros = livroRepository.findByTitulo("Raponzel");
+        assertFalse(livros.isEmpty());
+        System.out.println("Livros encontrados para o título: " + livros.size());
+        for (Livro livro : livros) {
+            System.out.println("Livro: " + livro.getId() + " - " + livro.getTitulo());
+        }
+    }
+
+    @Test
+    void findLivroByIsbn() {
+        // Implement your test logic here
+        List<Livro> livros = livroRepository.findByIsbn("2137775689");
+        assertFalse(livros.isEmpty());
+        System.out.println("Livros encontrados para o ISBN: " + livros.size());
+        for (Livro livro : livros) {
+            System.out.println("Livro: " + livro.getId() + " - " + livro.getTitulo() + " - " + livro.getIsbn());
+        }
+    }
+
+    @Test
+    void findLivroByAutor() {
+        Autor autor = autorRepository.findById(UUID.fromString("7a56c9d6-d957-483e-889a-812ef540548c")).orElse(null);
+        // Implement your test logic here
+        List<Livro> livros = livroRepository.findByAutor(autor);
+        if (livros.isEmpty()) {
+            fail("Nenhum livro encontrado para o autor especificado.");
+        }
+        System.out.println("Livros encontrados para o autor: " + livros.size());
+        for (Livro livro : livros) {
+            System.out.println("Livro: " + livro.getId() + " - " + livro.getTitulo());
+        }
+    }
+
+    @Test
+    void findLivroByData_publicacao() {
+        // Implement your test logic here
+        List<Livro> livros = livroRepository.findByDataPublicacao(java.time.LocalDate.of(2026, 12, 7));
+        assertFalse(livros.isEmpty());
+        System.out.println("Livros encontrados para a data de publicação: " + livros.size());
+        for (Livro livro : livros) {
+            System.out.println("Livro: " + livro.getId() + " - " + livro.getTitulo() + " - " + livro.getDataPublicacao());
+        }
+    }
+
+    @Test
+    void listarNomesDiferentesDeLivros() {
+        // Implement your test logic here
+        List<String> nomes = livroRepository.listarNomesDiferentesDeLivros();
+        assertFalse(nomes.isEmpty());
+        System.out.println("Nomes de livros diferentes: " + nomes.size());
+        for (String nome : nomes) {
+            System.out.println("Nome: " + nome);
+        }
+    }
+
+    @Test
+    void findDistinctAutorByTitulo() {
+        // Implement your test logic here
+        List<Autor> autores = livroRepository.findDistinctAutorByTitulo("Raponzel");
+        assertFalse(autores.isEmpty());
+        System.out.println("Autores distintos encontrados para o título: " + autores.size());
+        for (Autor autor : autores) {
+            System.out.println("Autor: " + autor.getId() + " - " + autor.getNome());
+        }
+    }
+
+    @Test
+    void listarLivros() {
+        // Implement your test logic here
+        List<Livro> livros = livroRepository.ListarLivros();
+        assertFalse(livros.isEmpty());
+        System.out.println("Livros encontrados: " + livros.size());
+        for (Livro livro : livros) {
+            System.out.println("Livro: " + livro.getId() + " - " + livro.getTitulo());
+        }
+    }
+
 }

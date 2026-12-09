@@ -27,7 +27,7 @@ public class Livro {
 
     private String titulo;
 
-    private LocalDate data_publicacao;
+    private LocalDate dataPublicacao;
 
 
     @Enumerated(EnumType.STRING)
@@ -37,7 +37,8 @@ public class Livro {
     private BigDecimal preco;
 
     @ManyToOne(
-            fetch = FetchType.LAZY
+            fetch = FetchType.LAZY,
+            cascade = CascadeType.PERSIST
     )
     @JoinColumn(name = "id_autor")
     private Autor autor;
