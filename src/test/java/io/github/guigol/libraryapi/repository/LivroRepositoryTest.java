@@ -21,7 +21,7 @@ class LivroRepositoryTest {
     AutorRepository autorRepository;
 
     @Test
-    void testSaveLivro() {
+    void testSaveLivroTest() {
         // Implement your test logic here
         Livro livro = new Livro();
         livro.setTitulo("Raponzel");
@@ -40,19 +40,19 @@ class LivroRepositoryTest {
     }
 
     @Test
-    void testSaveLivroCascade() {
+    void testSaveLivroCascadeTest() {
         // Implement your test logic here
         Livro livro = new Livro();
-        livro.setTitulo("Raponzel");
-        livro.setIsbn("1234567899");
+        livro.setTitulo("Estrutura de Dados");
+        livro.setIsbn("1234567866");
         livro.setDataPublicacao(java.time.LocalDate.now());
-        livro.setGenero(Genero.BIOGRAFIA);
-        livro.setPreco(BigDecimal.valueOf(29.99));
+        livro.setGenero(Genero.CIENCIA);
+        livro.setPreco(BigDecimal.valueOf(89.99));
 
         Autor autor = new Autor();
-        autor.setNome("Guilherme Pereira Lima");
-        autor.setNacionalidade("Brasileiro");
-        autor.setData_nascimento(java.time.LocalDate.of(2007, 1, 1));
+        autor.setNome("João da Silva");
+        autor.setNacionalidade("Potuguês");
+        autor.setData_nascimento(java.time.LocalDate.of(1987, 10, 10));
 
         livro.setAutor(autor);
 
@@ -62,7 +62,7 @@ class LivroRepositoryTest {
     }
 
     @Test
-    void atualizarAutorDoLivro() {
+    void atualizarAutorDoLivroTest() {
         // Implement your test logic here
         Livro livro = livroRepository.findById(UUID.fromString("f50f277c-44cb-4da0-a9b6-7423f2e1fb8a")).orElse(null);
 
@@ -78,7 +78,7 @@ class LivroRepositoryTest {
     }
 
     @Test
-    void deleteApenasLivro() {
+    void deleteApenasLivroTest() {
         // Implement your test logic here
         UUID livroId = UUID.fromString("f50f277c-44cb-4da0-a9b6-7423f2e1fb8a");
         livroRepository.deleteById(livroId);
@@ -87,7 +87,7 @@ class LivroRepositoryTest {
     }
 
     @Test
-    void deleteLivroCascade() {
+    void deleteLivroCascadeTest() {
         // Implement your test logic here
         UUID livroId = UUID.fromString("0ff1503d-4809-4f6c-a34b-fc579d10b730");
         livroRepository.deleteById(livroId);
@@ -96,7 +96,7 @@ class LivroRepositoryTest {
     }
 
     @Test
-    void findLivroByTitulo() {
+    void findLivroByTituloTest() {
         // Implement your test logic here
         List<Livro> livros = livroRepository.findByTitulo("Raponzel");
         assertFalse(livros.isEmpty());
@@ -107,7 +107,7 @@ class LivroRepositoryTest {
     }
 
     @Test
-    void findLivroByIsbn() {
+    void findLivroByIsbnTest() {
         // Implement your test logic here
         List<Livro> livros = livroRepository.findByIsbn("2137775689");
         assertFalse(livros.isEmpty());
@@ -118,7 +118,7 @@ class LivroRepositoryTest {
     }
 
     @Test
-    void findLivroByAutor() {
+    void findLivroByAutorTest() {
         Autor autor = autorRepository.findById(UUID.fromString("7a56c9d6-d957-483e-889a-812ef540548c")).orElse(null);
         // Implement your test logic here
         List<Livro> livros = livroRepository.findByAutor(autor);
@@ -132,7 +132,7 @@ class LivroRepositoryTest {
     }
 
     @Test
-    void findLivroByData_publicacao() {
+    void findLivroByData_publicacaoTest() {
         // Implement your test logic here
         List<Livro> livros = livroRepository.findByDataPublicacao(java.time.LocalDate.of(2026, 12, 7));
         assertFalse(livros.isEmpty());
@@ -143,7 +143,7 @@ class LivroRepositoryTest {
     }
 
     @Test
-    void listarNomesDiferentesDeLivros() {
+    void listarNomesDiferentesDeLivrosTest() {
         // Implement your test logic here
         List<String> nomes = livroRepository.listarNomesDiferentesDeLivros();
         assertFalse(nomes.isEmpty());
@@ -154,7 +154,7 @@ class LivroRepositoryTest {
     }
 
     @Test
-    void findDistinctAutorByTitulo() {
+    void findDistinctAutorByTituloTest() {
         // Implement your test logic here
         List<Autor> autores = livroRepository.findDistinctAutorByTitulo("Raponzel");
         assertFalse(autores.isEmpty());
@@ -165,14 +165,31 @@ class LivroRepositoryTest {
     }
 
     @Test
-    void listarLivros() {
+    void listarLivrosTest() {
         // Implement your test logic here
         List<Livro> livros = livroRepository.ListarLivros();
         assertFalse(livros.isEmpty());
         System.out.println("Livros encontrados: " + livros.size());
         for (Livro livro : livros) {
-            System.out.println("Livro: " + livro.getId() + " - " + livro.getTitulo());
+            System.out.println("Livro: " + livro.getId() + " - " + livro.getTitulo() + " - " + livro.getGenero());
         }
+    }
+
+    @Test
+    void deleteByGeneroTest() {
+        // Implement your test logic here
+        var genero = Genero.ROMANCE;
+        livroRepository.deleteByGenero(genero);
+        System.out.println("Livros com gênero '" + genero + "' foram deletados.");
+    }
+
+    @Test
+    void updateDataPublicacaoTest() {
+        // Implement your test logic here
+        var id = UUID.fromString("a57bd9b6-8ebc-4666-999f-a7aa66eceed5");
+        var novaDataPublicacao = java.time.LocalDate.of(2015, 12, 7);
+        livroRepository.updateDataPublicacaoById(novaDataPublicacao, id);
+        System.out.println("Data de publicação atualizada para o livro com ID '" + id + "'.");
     }
 
 }
