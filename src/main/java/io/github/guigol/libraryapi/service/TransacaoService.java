@@ -1,9 +1,8 @@
-package io.github.guigol.libraryapi.Service;
+package io.github.guigol.libraryapi.service;
 
 import io.github.guigol.libraryapi.Genero;
 import io.github.guigol.libraryapi.model.Autor;
 import io.github.guigol.libraryapi.model.Livro;
-import io.github.guigol.libraryapi.repository.AutorRepository;
 import io.github.guigol.libraryapi.repository.LivroRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

@@ -1,6 +1,6 @@
 package io.github.guigol.libraryapi.repository;
 
-import io.github.guigol.libraryapi.Service.TransacaoService;
+import io.github.guigol.libraryapi.service.TransacaoService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
