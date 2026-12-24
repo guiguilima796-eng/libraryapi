@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+import java.net.URI;
 
 @RestController
 @RequestMapping("/autores")
@@ -21,8 +24,11 @@ public class AutorController {
     }
 
     @PostMapping
-    public ResponseEntity cadastrarAutor(@RequestBody AutorDTO autor){
-        Autor autorSalvo = autorService.salvar(autor.mapearParaAutor());
-        return ResponseEntity.ok(autorSalvo);
+    public ResponseEntity<Void> cadastrarAutor(@RequestBody AutorDTO autor){
+        Autor autorEntity = autor.mapearParaAutor();
+        autorService.salvar(autorEntity);
+
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(autorEntity.getId()).toUri();
+        return ResponseEntity.created(location).build();
     }
 }

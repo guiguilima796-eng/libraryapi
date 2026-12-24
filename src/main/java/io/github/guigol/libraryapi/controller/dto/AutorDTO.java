@@ -8,9 +8,9 @@ public record AutorDTO(String nome, LocalDate dataNascimento, String nacionalida
 
     public Autor mapearParaAutor() {
         Autor autor = new Autor();
-        autor.setNome(nome);
-        autor.setData_nascimento(dataNascimento);
-        autor.setNacionalidade(nacionalidade);
+        autor.setNome(this.nome);
+        autor.setData_nascimento(this.dataNascimento);
+        autor.setNacionalidade(this.nacionalidade);
         return autor;
     }
 }
