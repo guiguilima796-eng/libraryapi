@@ -37,4 +37,15 @@ public class AutorService {
         autorRepository.deleteById(id);
     }
 
+    public List<Autor> pesquisar(String nome, String nacionalidade) {
+        if (nome != null && nacionalidade != null) {
+            return autorRepository.findByNomeAndNacionalidade(nome, nacionalidade);
+        } else if (nome != null) {
+            return autorRepository.findByNome(nome);
+        } else if (nacionalidade != null) {
+            return autorRepository.findByNacionalidade(nacionalidade);
+        }
+        return autorRepository.findAll();
+    }
+
 }

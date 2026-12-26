@@ -33,8 +33,14 @@ public class AutorController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Autor>> listarAutores() {
-        return ResponseEntity.ok().body(autorService.listarAutores());
+    public ResponseEntity<List<AutorDTO>> pesquisar(
+            @RequestParam(value = "nome",required = false) String nome,
+            @RequestParam(value = "nacionalidade",required = false) String nacionalidade) {
+
+        List<AutorDTO> autores = autorService.pesquisar(nome, nacionalidade).stream()
+                .map(a -> new AutorDTO(a.getId(), a.getNome(), a.getData_nascimento(), a.getNacionalidade()))
+                .toList();
+        return ResponseEntity.ok(autores);
     }
 
     @PutMapping("/atualizar")
