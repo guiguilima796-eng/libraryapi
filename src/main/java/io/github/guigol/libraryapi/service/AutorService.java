@@ -33,4 +33,8 @@ public class AutorService {
         return autor;
     }
 
+    public void deletarAutor(UUID id) {
+        autorRepository.deleteById(id);
+    }
+
 }

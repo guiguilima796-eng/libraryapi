@@ -24,7 +24,7 @@ public class AutorController {
     }
 
     @PostMapping
-    public ResponseEntity<Void> cadastrarAutor(@RequestBody AutorDTO autor){
+    public ResponseEntity<Void> cadastrarAutor(@RequestBody AutorDTO autor) {
         Autor autorEntity = autor.mapearParaAutor();
         autorService.salvar(autorEntity);
 
@@ -33,15 +33,15 @@ public class AutorController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Autor>> listarAutores(){
+    public ResponseEntity<List<Autor>> listarAutores() {
         return ResponseEntity.ok().body(autorService.listarAutores());
     }
 
     @PutMapping("/atualizar")
-    public ResponseEntity<Void> atualizarAutor(@PathVariable UUID id,@RequestBody AutorDTO autor){
+    public ResponseEntity<Void> atualizarAutor(@PathVariable UUID id, @RequestBody AutorDTO autor) {
         Autor autorEntity = autor.mapearParaAutor();
-        for(Autor a : autorService.listarAutores()){
-            if(a.getId().equals(id)){
+        for (Autor a : autorService.listarAutores()) {
+            if (a.getId().equals(id)) {
                 autorEntity.setId(a.getId());
                 autorService.atualizarAutor(autorEntity);
                 return ResponseEntity.noContent().build();
@@ -51,7 +51,7 @@ public class AutorController {
     }
 
     @GetMapping("{id}")
-    public ResponseEntity<AutorDTO> buscarAutor(@PathVariable String id){
+    public ResponseEntity<AutorDTO> buscarAutor(@PathVariable String id) {
         var idAutor = UUID.fromString(id);
         Optional<Autor> autorOptional = autorService.buscarAutorPorId(idAutor);
         if (autorOptional.isPresent()) {
@@ -63,12 +63,14 @@ public class AutorController {
     }
 
     @DeleteMapping("{id}")
-    public ResponseEntity<Void> deletarAutor(@PathVariable String id){
+    public ResponseEntity<Void> deletarAutor(@PathVariable String id) {
         var idAutor = UUID.fromString(id);
         Optional<Autor> autorOptional = autorService.buscarAutorPorId(idAutor);
-        if (autorOptional.isPresent()) {
-            autorService.buscarAutorPorId(idAutor);
-            return ResponseEntity.noContent().build();
+        if (autorOptional.isEmpty()) {
+            return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.notFound().build();
+        autorService.deletarAutor(idAutor);
+        return ResponseEntity.noContent().build();
     }
+
+}
