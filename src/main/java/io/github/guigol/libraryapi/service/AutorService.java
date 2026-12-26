@@ -4,6 +4,10 @@ import io.github.guigol.libraryapi.model.Autor;
 import io.github.guigol.libraryapi.repository.AutorRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
 @Service
 public class AutorService {
     private final AutorRepository autorRepository;
@@ -15,4 +19,18 @@ public class AutorService {
     public Autor salvar(Autor autor) {
         return autorRepository.save(autor);
     }
+
+    public List<Autor> listarAutores() {
+        return autorRepository.findAll();
+    }
+
+    public Optional<Autor> buscarAutorPorId(UUID id) {
+        return autorRepository.findById(id);
+    }
+
+    public Autor atualizarAutor(Autor autor) {
+        autorRepository.save(autor);
+        return autor;
+    }
+
 }

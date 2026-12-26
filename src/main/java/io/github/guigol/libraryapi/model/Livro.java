@@ -9,6 +9,7 @@ import lombok.ToString;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.UUID;
 
@@ -43,4 +44,12 @@ public class Livro {
     @JoinColumn(name = "id_autor")
     private Autor autor;
 
+    @Column(name = "data_cadastro")
+    private LocalDateTime data_cadastro;
+
+    @Column(name = "data_atualizacao")
+    private LocalDateTime data_atualizacao;
+
+    @Column(name = "id_usuario")
+    private UUID id_usuario;
 }
