@@ -2,6 +2,7 @@ package io.github.guigol.libraryapi.service;
 
 import io.github.guigol.libraryapi.model.Autor;
 import io.github.guigol.libraryapi.repository.AutorRepository;
+import io.github.guigol.libraryapi.validator.AutorValidator;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,12 +12,15 @@ import java.util.UUID;
 @Service
 public class AutorService {
     private final AutorRepository autorRepository;
+    private final AutorValidator autorValidator;
 
-    public AutorService(AutorRepository autorRepository) {
+    public AutorService(AutorRepository autorRepository, AutorValidator autorValidator) {
         this.autorRepository = autorRepository;
+        this.autorValidator = autorValidator;
     }
 
     public Autor salvar(Autor autor) {
+        autorValidator.validar(autor);
         return autorRepository.save(autor);
     }
 
@@ -29,6 +33,7 @@ public class AutorService {
     }
 
     public void  atualizarAutor(Autor autor) {
+        autorValidator.validar(autor);
         if (autor.getId() == null) {
             throw new IllegalArgumentException("O ID do autor não pode ser nulo para atualização.");
         }

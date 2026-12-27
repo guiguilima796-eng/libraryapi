@@ -1,6 +1,8 @@
 package io.github.guigol.libraryapi.controller;
 
 import io.github.guigol.libraryapi.controller.dto.AutorDTO;
+import io.github.guigol.libraryapi.controller.dto.ErroResposta;
+import io.github.guigol.libraryapi.exceptions.RegistroDuplicadoExcepition;
 import io.github.guigol.libraryapi.model.Autor;
 import io.github.guigol.libraryapi.service.AutorService;
 import org.springframework.http.ResponseEntity;
@@ -24,12 +26,17 @@ public class AutorController {
     }
 
     @PostMapping
-    public ResponseEntity<Void> cadastrarAutor(@RequestBody AutorDTO autor) {
-        Autor autorEntity = autor.mapearParaAutor();
-        autorService.salvar(autorEntity);
+    public ResponseEntity<Object> cadastrarAutor(@RequestBody AutorDTO autor) {
+        try {
+            Autor autorEntity = autor.mapearParaAutor();
+            autorService.salvar(autorEntity);
 
-        URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(autorEntity.getId()).toUri();
-        return ResponseEntity.created(location).build();
+            URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(autorEntity.getId()).toUri();
+            return ResponseEntity.created(location).build();
+        }catch (RegistroDuplicadoExcepition e) {
+            var erroDTO = ErroResposta.conflito(e.getMessage());
+            return ResponseEntity.status(erroDTO.status()).body(erroDTO);
+        }
     }
 
     @GetMapping
@@ -38,27 +45,32 @@ public class AutorController {
             @RequestParam(value = "nacionalidade",required = false) String nacionalidade) {
 
         List<AutorDTO> autores = autorService.pesquisar(nome, nacionalidade).stream()
-                .map(a -> new AutorDTO(a.getId(), a.getNome(), a.getData_nascimento(), a.getNacionalidade()))
+                .map(a -> new AutorDTO(a.getId(), a.getNome(), a.getDataNascimento(), a.getNacionalidade()))
                 .toList();
         return ResponseEntity.ok(autores);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> atualizarAutor(@PathVariable String id, @RequestBody AutorDTO autor) {
-        UUID idAutor = UUID.fromString(id);
-        if (autorService.buscarAutorPorId(idAutor).isEmpty()) {
-            return ResponseEntity.notFound().build();
+    public ResponseEntity<Object> atualizarAutor(@PathVariable String id, @RequestBody AutorDTO autor) {
+        try {
+            UUID idAutor = UUID.fromString(id);
+            if (autorService.buscarAutorPorId(idAutor).isEmpty()) {
+                return ResponseEntity.notFound().build();
+            }
+
+            Autor autorEntity = autor.mapearParaAutor();
+            autorService.buscarAutorPorId(idAutor).ifPresent(existingAutor -> {
+                autorEntity.setId(existingAutor.getId());
+                autorEntity.setData_cadastro(existingAutor.getData_cadastro());
+            });
+
+            autorService.atualizarAutor(autorEntity);
+
+            return ResponseEntity.noContent().build();
+        }catch (RegistroDuplicadoExcepition e) {
+            var erroDTO = ErroResposta.conflito(e.getMessage());
+            return ResponseEntity.status(erroDTO.status()).body(erroDTO);
         }
-
-        Autor autorEntity = autor.mapearParaAutor();
-        autorService.buscarAutorPorId(idAutor).ifPresent(existingAutor -> {
-            autorEntity.setId(existingAutor.getId());
-            autorEntity.setData_cadastro(existingAutor.getData_cadastro());
-        });
-
-        autorService.atualizarAutor(autorEntity);
-
-        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("{id}")
@@ -67,7 +79,7 @@ public class AutorController {
         Optional<Autor> autorOptional = autorService.buscarAutorPorId(idAutor);
         if (autorOptional.isPresent()) {
             Autor autor = autorOptional.get();
-            AutorDTO autorDTO = new AutorDTO(autor.getId(), autor.getNome(), autor.getData_nascimento(), autor.getNacionalidade());
+            AutorDTO autorDTO = new AutorDTO(autor.getId(), autor.getNome(), autor.getDataNascimento(), autor.getNacionalidade());
             return ResponseEntity.ok().body(autorDTO);
         }
         return ResponseEntity.notFound().build();

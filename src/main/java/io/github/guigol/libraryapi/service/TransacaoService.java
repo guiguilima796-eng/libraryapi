@@ -28,7 +28,7 @@ public class TransacaoService {
         Autor autor = new Autor();
         autor.setNome("João da Silva");
         autor.setNacionalidade("Potuguês");
-        autor.setData_nascimento(java.time.LocalDate.of(1987, 10, 10));
+        autor.setDataNascimento(java.time.LocalDate.of(1987, 10, 10));
 
         livro.setAutor(autor);
 

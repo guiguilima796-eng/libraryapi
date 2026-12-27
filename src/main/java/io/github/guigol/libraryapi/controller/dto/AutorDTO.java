@@ -11,7 +11,7 @@ public record AutorDTO(UUID id, String nome, LocalDate dataNascimento, String na
         Autor autor = new Autor();
         autor.setId(this.id);
         autor.setNome(this.nome);
-        autor.setData_nascimento(this.dataNascimento);
+        autor.setDataNascimento(this.dataNascimento);
         autor.setNacionalidade(this.nacionalidade);
         return autor;
     }

@@ -31,7 +31,7 @@ public class Autor {
     private String nome;
 
     @Column(name = "data_nascimento", nullable = false)
-    private LocalDate data_nascimento;
+    private LocalDate dataNascimento;
 
     @Column(name = "nacionalidade",length = 50, nullable = false)
     private String nacionalidade;
