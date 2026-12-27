@@ -28,9 +28,11 @@ public class AutorService {
         return autorRepository.findById(id);
     }
 
-    public Autor atualizarAutor(Autor autor) {
+    public void  atualizarAutor(Autor autor) {
+        if (autor.getId() == null) {
+            throw new IllegalArgumentException("O ID do autor não pode ser nulo para atualização.");
+        }
         autorRepository.save(autor);
-        return autor;
     }
 
     public void deletarAutor(UUID id) {

@@ -43,17 +43,22 @@ public class AutorController {
         return ResponseEntity.ok(autores);
     }
 
-    @PutMapping("/atualizar")
-    public ResponseEntity<Void> atualizarAutor(@PathVariable UUID id, @RequestBody AutorDTO autor) {
-        Autor autorEntity = autor.mapearParaAutor();
-        for (Autor a : autorService.listarAutores()) {
-            if (a.getId().equals(id)) {
-                autorEntity.setId(a.getId());
-                autorService.atualizarAutor(autorEntity);
-                return ResponseEntity.noContent().build();
-            }
+    @PutMapping("/{id}")
+    public ResponseEntity<Void> atualizarAutor(@PathVariable String id, @RequestBody AutorDTO autor) {
+        UUID idAutor = UUID.fromString(id);
+        if (autorService.buscarAutorPorId(idAutor).isEmpty()) {
+            return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.notFound().build();
+
+        Autor autorEntity = autor.mapearParaAutor();
+        autorService.buscarAutorPorId(idAutor).ifPresent(existingAutor -> {
+            autorEntity.setId(existingAutor.getId());
+            autorEntity.setData_cadastro(existingAutor.getData_cadastro());
+        });
+
+        autorService.atualizarAutor(autorEntity);
+
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("{id}")
