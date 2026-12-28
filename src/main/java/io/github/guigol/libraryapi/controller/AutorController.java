@@ -51,7 +51,7 @@ public class AutorController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Object> atualizarAutor(@PathVariable String id, @RequestBody AutorDTO autor) {
+    public ResponseEntity<Object> atualizarAutor(@PathVariable String id,@RequestBody @Valid AutorDTO autor) {
         try {
             UUID idAutor = UUID.fromString(id);
             if (autorService.buscarAutorPorId(idAutor).isEmpty()) {
