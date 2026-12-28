@@ -2,6 +2,7 @@ package io.github.guigol.libraryapi.controller;
 
 import io.github.guigol.libraryapi.controller.dto.AutorDTO;
 import io.github.guigol.libraryapi.controller.dto.ErroResposta;
+import io.github.guigol.libraryapi.exceptions.OperacaoNaoPermitida;
 import io.github.guigol.libraryapi.exceptions.RegistroDuplicadoExcepition;
 import io.github.guigol.libraryapi.model.Autor;
 import io.github.guigol.libraryapi.service.AutorService;
@@ -86,14 +87,19 @@ public class AutorController {
     }
 
     @DeleteMapping("{id}")
-    public ResponseEntity<Void> deletarAutor(@PathVariable String id) {
-        var idAutor = UUID.fromString(id);
-        Optional<Autor> autorOptional = autorService.buscarAutorPorId(idAutor);
-        if (autorOptional.isEmpty()) {
-            return ResponseEntity.notFound().build();
+    public ResponseEntity<Object> deletarAutor(@PathVariable String id) {
+        try {
+            var idAutor = UUID.fromString(id);
+            Optional<Autor> autorOptional = autorService.buscarAutorPorId(idAutor);
+            if (autorOptional.isEmpty()) {
+                return ResponseEntity.notFound().build();
+            }
+            autorService.deletarAutor(idAutor);
+            return ResponseEntity.noContent().build();
+        } catch (OperacaoNaoPermitida e) {
+            var erroDTO = ErroResposta.respostaPadrao(e.getMessage());
+            return ResponseEntity.status(erroDTO.status()).body(erroDTO);
         }
-        autorService.deletarAutor(idAutor);
-        return ResponseEntity.noContent().build();
     }
 
 }

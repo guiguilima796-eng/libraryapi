@@ -30,9 +30,9 @@ class LivroRepositoryTest {
         livro.setGenero(Genero.ROMANCE);
         livro.setPreco(BigDecimal.valueOf(60.00));
 
-        Optional<Autor> autor = autorRepository.findById(UUID.fromString("7a56c9d6-d957-483e-889a-812ef540548c"));
+        Autor autor = autorRepository.findById(UUID.fromString("8d578452-09ac-4982-981c-5913252567b3")).orElseThrow();
 
-        livro.setAutor(autor.orElse(null));
+        livro.setAutor(autor);
 
         livroRepository.save(livro);
 
@@ -52,7 +52,7 @@ class LivroRepositoryTest {
         Autor autor = new Autor();
         autor.setNome("João da Silva");
         autor.setNacionalidade("Potuguês");
-        autor.setData_nascimento(java.time.LocalDate.of(1987, 10, 10));
+        autor.setDataNascimento(java.time.LocalDate.of(1987, 10, 10));
 
         livro.setAutor(autor);
 

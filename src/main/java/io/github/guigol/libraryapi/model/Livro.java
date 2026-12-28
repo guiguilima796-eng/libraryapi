@@ -38,8 +38,8 @@ public class Livro {
     private BigDecimal preco;
 
     @ManyToOne(
-            fetch = FetchType.LAZY,
-            cascade = CascadeType.PERSIST
+            fetch = FetchType.LAZY
+//            cascade = CascadeType.PERSIST
     )
     @JoinColumn(name = "id_autor")
     private Autor autor;

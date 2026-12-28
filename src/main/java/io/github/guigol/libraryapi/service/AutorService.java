@@ -1,5 +1,6 @@
 package io.github.guigol.libraryapi.service;
 
+import io.github.guigol.libraryapi.exceptions.OperacaoNaoPermitida;
 import io.github.guigol.libraryapi.model.Autor;
 import io.github.guigol.libraryapi.repository.AutorRepository;
 import io.github.guigol.libraryapi.validator.AutorValidator;
@@ -41,6 +42,9 @@ public class AutorService {
     }
 
     public void deletarAutor(UUID id) {
+        if (possuiLivrosAssociados(id)) {
+            throw new OperacaoNaoPermitida("Não é possível deletar o autor, pois ele possui livros associados.");
+        }
         autorRepository.deleteById(id);
     }
 
@@ -53,6 +57,12 @@ public class AutorService {
             return autorRepository.findByNacionalidade(nacionalidade);
         }
         return autorRepository.findAll();
+    }
+
+    public boolean possuiLivrosAssociados(UUID autorId) {
+        return autorRepository.findById(autorId)
+                .map(autor -> !autor.getLivros().isEmpty())
+                .orElse(false);
     }
 
 }

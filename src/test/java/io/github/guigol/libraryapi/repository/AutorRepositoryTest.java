@@ -24,7 +24,7 @@ public class AutorRepositoryTest {
         Autor autor = new Autor();
         autor.setNome("Raimundo silva");
         autor.setNacionalidade("Brasileiro");
-        autor.setData_nascimento(LocalDate.of(1980, 9, 11));
+        autor.setDataNascimento(LocalDate.of(1980, 9, 11));
 
         var autorSalvo = autorRepository.save(autor);
 
@@ -43,7 +43,7 @@ public class AutorRepositoryTest {
 
             autor.setNome("Luiz Suárez");
             autor.setNacionalidade("Uruguaio");
-            autor.setData_nascimento(LocalDate.of(1985, 9, 20));
+            autor.setDataNascimento(LocalDate.of(1985, 9, 20));
 
             var autorAtualizado = autorRepository.save(autor);
 
@@ -104,7 +104,7 @@ public class AutorRepositoryTest {
         Autor autor = new Autor();
         autor.setNome("Guilherme Pereira Lima");
         autor.setNacionalidade("Brasileiro");
-        autor.setData_nascimento(java.time.LocalDate.of(2007, 1, 1));
+        autor.setDataNascimento(java.time.LocalDate.of(2007, 1, 1));
 
         Livro livro = new Livro();
         livro.setTitulo("New Book");
