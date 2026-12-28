@@ -6,6 +6,7 @@ import io.github.guigol.libraryapi.exceptions.OperacaoNaoPermitida;
 import io.github.guigol.libraryapi.exceptions.RegistroDuplicadoExcepition;
 import io.github.guigol.libraryapi.model.Autor;
 import io.github.guigol.libraryapi.service.AutorService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -25,7 +26,7 @@ public class AutorController {
     private final AutorService autorService;
 
     @PostMapping
-    public ResponseEntity<Object> cadastrarAutor(@RequestBody AutorDTO autor) {
+    public ResponseEntity<Object> cadastrarAutor(@RequestBody @Valid AutorDTO autor) {
         try {
             Autor autorEntity = autor.mapearParaAutor();
             autorService.salvar(autorEntity);
