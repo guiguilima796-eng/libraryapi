@@ -6,6 +6,7 @@ import io.github.guigol.libraryapi.exceptions.OperacaoNaoPermitida;
 import io.github.guigol.libraryapi.exceptions.RegistroDuplicadoExcepition;
 import io.github.guigol.libraryapi.model.Autor;
 import io.github.guigol.libraryapi.service.AutorService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -17,14 +18,11 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/autores")
+@RequiredArgsConstructor
 // http://localhost:8080/autores
 public class AutorController {
 
     private final AutorService autorService;
-
-    public AutorController(AutorService autorService) {
-        this.autorService = autorService;
-    }
 
     @PostMapping
     public ResponseEntity<Object> cadastrarAutor(@RequestBody AutorDTO autor) {

@@ -4,6 +4,7 @@ import io.github.guigol.libraryapi.exceptions.OperacaoNaoPermitida;
 import io.github.guigol.libraryapi.model.Autor;
 import io.github.guigol.libraryapi.repository.AutorRepository;
 import io.github.guigol.libraryapi.validator.AutorValidator;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,14 +12,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class AutorService {
     private final AutorRepository autorRepository;
     private final AutorValidator autorValidator;
-
-    public AutorService(AutorRepository autorRepository, AutorValidator autorValidator) {
-        this.autorRepository = autorRepository;
-        this.autorValidator = autorValidator;
-    }
 
     public Autor salvar(Autor autor) {
         autorValidator.validar(autor);
