@@ -44,10 +44,10 @@ public class AutorController {
             @RequestParam(value = "nome",required = false) String nome,
             @RequestParam(value = "nacionalidade",required = false) String nacionalidade) {
 
-        List<AutorDTO> autores = autorService.pesquisar(nome, nacionalidade).stream()
+        List<AutorDTO> autores = autorService.pesquisarByExample(nome, nacionalidade).stream()
                 .map(a -> new AutorDTO(a.getId(), a.getNome(), a.getDataNascimento(), a.getNacionalidade()))
                 .toList();
-        return ResponseEntity.ok(autores);
+        return ResponseEntity.ok().body(autores);
     }
 
     @PutMapping("/{id}")

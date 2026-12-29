@@ -5,7 +5,10 @@ import io.github.guigol.libraryapi.model.Autor;
 import io.github.guigol.libraryapi.repository.AutorRepository;
 import io.github.guigol.libraryapi.validator.AutorValidator;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Example;
+import org.springframework.data.domain.ExampleMatcher;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import java.util.List;
 import java.util.Optional;
@@ -54,6 +57,19 @@ public class AutorService {
             return autorRepository.findByNacionalidade(nacionalidade);
         }
         return autorRepository.findAll();
+    }
+
+    public List<Autor> pesquisarByExample(String nome, String nacionalidade) {
+        var autor = new Autor();
+        autor.setNome(StringUtils.hasText(nome) ? nome.trim() : null);
+        autor.setNacionalidade(StringUtils.hasText(nacionalidade) ? nacionalidade.trim() : null);
+
+        ExampleMatcher matcher = ExampleMatcher.matching()
+                .withIgnoreCase()
+                .withIgnorePaths("id", "data_cadastro", "dataNascimento")
+                .withStringMatcher(ExampleMatcher.StringMatcher.CONTAINING);
+
+        return autorRepository.findAll(Example.of(autor, matcher));
     }
 
     public boolean possuiLivrosAssociados(UUID autorId) {
